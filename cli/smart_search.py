@@ -6,11 +6,15 @@ This CLI provides fast, efficient access to the same AI-powered search capabilit
 as the web interface, but with minimal overhead for power users and automation.
 """
 
+import utils.http_session
+import utils.transport
+import utils.session
 import argparse
 import sys
 import json
 from datetime import datetime
 import hashlib
+import warnings
 
 # Add parent directory to path
 import os
@@ -26,6 +30,10 @@ def create_user_id():
     ).hexdigest()[:8]
 
 def main():
+    # Suppress DuckDuckGo warnings
+    warnings.filterwarnings('ignore', message='.*DuckDuckGo.*', module='.*duckduckgo.*')
+    warnings.filterwarnings('ignore', message='.*duckduckgo.*', module='.*ddg.*')
+    
     parser = argparse.ArgumentParser(
         description="Smart Search - AI-powered search with zero hallucinations",
         formatter_class=argparse.RawDescriptionHelpFormatter,

@@ -100,7 +100,6 @@ celerybeat.pid
 *.sage.py
 
 # Environments
-.env
 .venv
 env/
 venv/
@@ -127,7 +126,6 @@ dmypy.json
 .pyre/
 
 # IDEs
-.vscode/
 .idea/
 *.swp
 *.swo
@@ -140,4 +138,5 @@ Thumbs.db
 data/
 *.db
 *.sqlite
-.env
+config.bat
+node_modules
